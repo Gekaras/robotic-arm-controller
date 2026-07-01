@@ -25,6 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'controller = arm_control.sigma:main',
+            'motor = arm_control.motor:main',
         ],
     },
 )

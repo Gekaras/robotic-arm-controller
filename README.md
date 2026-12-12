@@ -1,2 +1,2 @@
-Poorly made robotic arm, will try to fix soon. [WIP]
-i am here too btw
+Poorly made robotic arm, with gazebo simulation. Will try to improve soon as well as make a good readme. [WIP]
+

@@ -1,0 +1,133 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="arm_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="simple_arm">
+      <pose>0 0 0 0 0 0</pose>
+
+      <joint name="world_fixed" type="fixed">
+        <parent>world</parent>
+        <child>base_link</child>
+      </joint>
+
+      <link name="base_link">
+        <pose>0 0 0.25 0 0 0</pose>
+        <inertial>
+          <mass>5.0</mass>
+          <inertia>
+            <ixx>0.13</ixx>
+            <iyy>0.13</iyy>
+            <izz>0.06</izz>
+          </inertia>
+        </inertial>
+        <visual name="base_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.15</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.25 1</ambient>
+            <diffuse>0.2 0.2 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="arm_link">
+        <pose>0 0 0.5 0 0 0</pose>
+        <inertial>
+          <pose>0.3 0 0 0 0 0</pose>
+          <mass>1.0</mass>
+          <inertia>
+            <ixx>0.002</ixx>
+            <iyy>0.031</iyy>
+            <izz>0.031</izz>
+          </inertia>
+        </inertial>
+        <visual name="arm_visual">
+          <pose>0.3 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6 0.08 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.35 0.1 1</ambient>
+            <diffuse>0.9 0.35 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <joint name="arm_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>arm_link</child>
+        <pose>0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>0.0</lower>
+            <upper>3.15</upper>
+            <effort>50.0</effort>
+            <velocity>5.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.5</damping>
+          </dynamics>
+        </axis>
+      </joint>
+
+      <plugin
+        filename="gz-sim-joint-position-controller-system"
+        name="gz::sim::systems::JointPositionController">
+        <joint_name>arm_joint</joint_name>
+        <topic>/arm_joint_cmd</topic>
+        <p_gain>120.0</p_gain>
+        <i_gain>0.1</i_gain>
+        <d_gain>8.0</d_gain>
+      </plugin>
+    </model>
+  </world>
+  </sdf>

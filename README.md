@@ -1,1 +1,1 @@
-poorly made robotic arm, will try to fix soon [WIP]
+Poorly made robotic arm, will try to fix soon. [WIP]
